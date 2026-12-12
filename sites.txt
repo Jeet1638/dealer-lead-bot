@@ -1,0 +1,16 @@
+# Dealership homepages used for live testing (one per line)
+https://www.mcgrathcityhonda.com
+https://www.billjacobsbmw.com
+https://www.toyotaofnaperville.com
+https://www.biggerschevy.com
+https://www.continentaltoyota.com
+https://www.jenningschevrolet.com
+https://www.knauzbmw.com
+https://www.marquardtbuick.com
+https://www.napletonchevrolet.com
+https://www.patrickbmw.com
+https://www.raychevrolet.com
+https://www.gurneehyundai.com
+https://www.hondaoflisle.com
+https://www.fieldsbmwnorthfield.com
+https://www.napletonhyundai.com

@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>2027 Corolla LE VIN 5YFB4MDE5VP526373</title></head><body><h1>2027 Corolla LE</h1>
+<button id=g>Get Today's Price</button><div id=m></div>
+<script>
+function render(){ m.innerHTML='<form id=f><label>First Name<input name=fn></label><label>Last Name<input name=ln></label><label>Email<input name=em type=email></label><label>Phone<input name=ph type=tel></label><button type=submit>Unlock Savings</button></form>';
+ f.onsubmit=async e=>{e.preventDefault(); const d=Object.fromEntries(new FormData(f)); if(!d.fn||!d.em) return;
+   await fetch('/lead',{method:'POST',body:JSON.stringify(d)});
+   m.innerHTML='<h2>All savings unlocked!</h2><p>Your personal SmartPath Sales code: U249ST. Bring this code to the dealership. Prices are available for the next 48 hours.</p>'}; }
+g.onclick=()=>{ render(); setTimeout(render,1500); /* widget re-renders once, wiping typed values */ };
+</script></body></html>

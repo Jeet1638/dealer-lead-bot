@@ -1,0 +1,20 @@
+<!doctype html><html><head><title>Trax</title></head><body><h1>2026 Chevrolet Trax</h1>
+<button id=ask>Ask a Question</button><div id=host></div>
+<script>
+ask.onclick=()=>{const r=host.attachShadow({mode:'open'});
+r.innerHTML=`<div class="tray" style="position:fixed;top:0;right:0;width:400px;background:#fff">
+<div id="step1"><p>Tell us about yourself.</p>
+<div><label for=fn>First Name</label><input id=fn></div><div><label for=ln>Last Name</label><input id=ln></div>
+<div><label for=em>Email</label><input id=em></div><div><label for=ph>Phone</label><input id=ph></div>
+<label><input type=checkbox id=opt> I authorize contact. Consent isn't required.</label>
+<button id=b1>Agree &amp; Continue</button></div></div>`;
+const tray=r.querySelector('.tray'); const data={};
+r.querySelector('#b1').onclick=()=>{['fn','ln','em','ph'].forEach(k=>data[k]=r.querySelector('#'+k).value);
+ if(!data.fn||!data.em){alert('x');return}
+ tray.innerHTML=`<div id=step2><p>What would you like to know?</p><textarea id=q></textarea>
+ <label><input type=radio name=pref value=phone> Phone</label><label><input type=radio name=pref value=email> Email</label>
+ <button id=b2>Send Message</button></div>`;
+ tray.querySelector('#b2').onclick=async()=>{data.q=tray.querySelector('#q').value;data.pref=(tray.querySelector('input[name=pref]:checked')||{}).value;
+   await fetch('/lead',{method:'POST',body:JSON.stringify(data)});
+   tray.innerHTML='<h3>You\'re all set!</h3><p>A sales manager will reach out shortly.</p>'};};};
+</script></body></html>

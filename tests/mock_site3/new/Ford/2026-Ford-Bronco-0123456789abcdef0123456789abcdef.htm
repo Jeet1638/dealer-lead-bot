@@ -1,0 +1,10 @@
+<!doctype html><html><head><title>Bronco 1FMDE5BH0TLA12345</title><style>.m{display:none}.m.o{display:block}</style></head><body>
+<h1>2026 Ford Bronco</h1><p>VIN 1FMDE5BH0TLA12345</p>
+<button id=a>Get ePrice</button><button id=b>Ask a Question</button>
+<div class=m id=ma><form id=f1><label>First Name<input name=fn></label><label>Last Name<input name=ln></label><label>Email<input name=em type=email></label><label>Phone<input name=ph type=tel></label><button type=submit>Get ePrice</button></form></div>
+<div class=m id=mb><form id=f2><label>First Name<input name=fn2></label><label>Last Name<input name=ln2></label><label>Email<input name=em2 type=email></label><label>Phone<input name=ph2 type=tel></label><textarea name=q></textarea><button type=submit>Send</button></form></div>
+<script>
+a.onclick=()=>{ma.classList.add('o');mb.classList.remove('o')}; b.onclick=()=>{mb.classList.add('o');ma.classList.remove('o')};
+f1.onsubmit=e=>{e.preventDefault(); /* no confirmation, just a coupon popup with a 'No, Thank You' link (false-positive trap) */ const d=document.createElement('div'); d.innerHTML='<p>Get $500 off!</p><a href="#">No, Thank You</a>'; document.body.appendChild(d)};
+f2.onsubmit=async e=>{e.preventDefault(); await fetch('/lead',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f2)))}); f2.outerHTML='<p>Thank you! Your message has been sent.</p>'};
+</script></body></html>

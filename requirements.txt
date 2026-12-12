@@ -1,0 +1,2 @@
+patchright>=1.50   # Playwright fork without automation fingerprints (bot-wall fix)
+playwright>=1.45   # fallback engine

@@ -1,0 +1,13 @@
+<!doctype html><html><body><div id=log><p>Thank you for choosing Mock Honda!</p><p>Are you interested in this 2026 Honda Ridgeline today?</p>
+<button class=qr id=y>Yes</button><button class=qr>No</button></div>
+<script>
+y.onclick=()=>{document.querySelectorAll('.qr').forEach(b=>b.remove()); setTimeout(()=>{const d=document.createElement('div');
+d.innerHTML='<p>Please provide your name and best form of contact.</p><input placeholder="Name" id=n><input placeholder="Email" id=e><input placeholder="Phone" id=p><button id=s>SUBMIT</button>';
+log.appendChild(d); s.onclick=()=>{const data={n:n.value,e:e.value,p:p.value}; d.remove();
+ const g=document.createElement('div'); g.style='position:fixed;top:40px;left:20px;right:20px;background:#fff;border:1px solid';
+ g.innerHTML='<label><input type=checkbox class=c> I agree to receive calls and emails</label><label><input type=checkbox class=c> By checking this box, I accept the Terms of Service</label><button id=gs>Submit</button><button>Cancel</button>';
+ document.body.appendChild(g);
+ gs.onclick=async()=>{ if([...document.querySelectorAll('.c')].some(c=>!c.checked)) return;
+   await fetch('/lead',{method:'POST',body:JSON.stringify(data)}); g.remove();
+   const t=document.createElement('p'); t.textContent='Thanks, Test! We will reach out to you shortly.'; log.appendChild(t)}}},800)};
+</script></body></html>

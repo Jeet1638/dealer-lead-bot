@@ -1,0 +1,22 @@
+<!doctype html><html><head><title>2026 Camry</title><style>.modal{display:none;position:fixed;top:50px;left:50px;background:#fff;padding:20px;border:1px solid}.modal.open{display:block}.email_catch{position:absolute;left:-9999px}</style></head>
+<body><h1>New 2026 Toyota Camry LE</h1><p>Thank you for visiting Mock Motors!</p>
+<form id="dr"><input type=text aria-label="First Name" disabled><input type=email aria-label="Email" disabled><button type=submit style="display:none"></button></form>
+<a class="cta" role="link" tabindex=0>Confirm Availability</a>
+<div class="modal" id="m"><form class="ajax_form">
+<label for=fn>First Name*</label><input id=fn name=name_first-1 required>
+<label for=ln>Last Name*</label><input id=ln name=name_last-2 required>
+<label for=em>Email*</label><input id=em name=email-3 type=text required>
+<label for=p1>Phone</label><input id=p1 name="phone_home-4:1" maxlength=3><input name="phone_home-4:2" maxlength=3><input name="phone_home-4:3" maxlength=4>
+<label for=zp>Zip*</label><input id=zp name=zip-5 type=number required>
+<label for=cm>Comments</label><textarea id=cm name=comments-6></textarea>
+<label for=pc>Preferred Contact Method*</label><select id=pc name=select-7 required><option value="">-- choose --</option><option>Phone</option><option>Email</option></select>
+<label><input type=checkbox name=consent required> I agree to the terms</label>
+<div class="email_catch"><label for=hp>Do not enter anything in this field</label><input id=hp name=email tabindex=-1></div>
+<input type=submit value="Submit Form"></form></div>
+<script>
+document.querySelector('.cta').onclick=()=>document.getElementById('m').classList.add('open');
+document.querySelector('.ajax_form').onsubmit=async e=>{e.preventDefault();const f=e.target;const d=Object.fromEntries(new FormData(f));
+ const r=await fetch('/lead',{method:'POST',body:JSON.stringify(d)}).catch(()=>null);
+ if(d.email){f.outerHTML='<p>Bot detected</p>';return}
+ window.__lead=d; setTimeout(()=>{f.outerHTML='<div class="ok"><h3>Thanks! Your request has been received.</h3></div>'},800)};
+</script></body></html>
